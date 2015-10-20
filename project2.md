@@ -9,3 +9,17 @@ df <- read.csv("repdata_data_StormData.csv")
 #with respect to population health?
 
 #Across the United States, which types of events have the greatest economic consequences?
+
+summary(df)
+
+x<-data.frame(table(df$EVTYPE))
+
+
+library(dplyr)
+remove.packages(dplyr)
+
+library(plyr)
+
+freq_event <- ddply(df, .(EVTYPE), summarize, evt_tot = sum(INJURIES))
+
+freq_event1 <- order(freq_event, evt_tot)
